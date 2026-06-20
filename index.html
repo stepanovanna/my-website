@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anna Stepanova — Software Engineer / Industrial Automation × AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a1820;
+    --panel:#0f2530;
+    --panel-2:#122c38;
+    --line:#1d3e4a;
+    --signal:#6be8c4;
+    --signal-dim:#2e6457;
+    --amber:#e8a33d;
+    --text:#e9f1ef;
+    --muted:#7f9aa0;
+    --muted-2:#5a747a;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--signal); color:var(--bg);}
+  a{color:inherit;}
+
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  h1,h2,h3{font-family:'Space Grotesk', sans-serif; font-weight:600; letter-spacing:-0.01em;}
+
+  .grid-bg{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:64px 64px;
+    opacity:0.18;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 90%);
+  }
+
+  .wrap{max-width:1080px; margin:0 auto; padding:0 28px; position:relative; z-index:1;}
+
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(10,24,32,0.85);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex; justify-content:space-between; align-items:center; height:60px; max-width:1080px;}
+  .nav-id{font-family:'IBM Plex Mono'; font-size:13px; color:var(--signal); display:flex; align-items:center; gap:8px;}
+  .nav-id .dot{width:7px; height:7px; border-radius:50%; background:var(--signal); box-shadow:0 0 8px var(--signal); animation:pulse 2.4s infinite;}
+  .nav-links{display:flex; gap:28px; font-size:13px; font-family:'IBM Plex Mono';}
+  .nav-links a{color:var(--muted); text-decoration:none; transition:color .2s;}
+  .nav-links a:hover{color:var(--signal);}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+
+  .hero{padding:110px 0 70px; position:relative;}
+  .eyebrow{
+    font-family:'IBM Plex Mono'; font-size:12.5px; color:var(--signal);
+    letter-spacing:0.12em; text-transform:uppercase; display:flex; align-items:center; gap:10px; margin-bottom:22px;
+  }
+  .eyebrow::before{content:''; width:24px; height:1px; background:var(--signal);}
+  .hero h1{font-size:clamp(38px,6vw,64px); line-height:1.05; max-width:780px;}
+  .hero h1 .accent{color:var(--signal);}
+  .hero p.lede{
+    margin-top:24px; max-width:600px; font-size:17px; color:var(--muted); font-weight:400;
+  }
+  .hero-meta{display:flex; gap:32px; margin-top:40px; flex-wrap:wrap;}
+  .hero-meta div{font-family:'IBM Plex Mono'; font-size:12px; color:var(--muted-2);}
+  .hero-meta div b{display:block; color:var(--text); font-size:15px; font-weight:500; margin-bottom:4px;}
+
+  .cta-row{display:flex; gap:14px; margin-top:42px; flex-wrap:wrap;}
+  .btn{
+    font-family:'IBM Plex Mono'; font-size:13px; padding:13px 22px; border:1px solid var(--line);
+    background:var(--panel); color:var(--text); text-decoration:none; transition:.2s; display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn:hover{border-color:var(--signal); color:var(--signal);}
+  .btn.primary{background:var(--signal); color:var(--bg); border-color:var(--signal); font-weight:500;}
+  .btn.primary:hover{background:#82f0d0;}
+
+  /* static telemetry readout strip (no scrolling) */
+  .telemetry{
+    margin-top:64px; border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    background:var(--panel); display:flex; flex-wrap:wrap;
+  }
+  .tlm-item{
+    font-family:'IBM Plex Mono'; font-size:12px; color:var(--muted); white-space:nowrap;
+    padding:14px 26px; border-right:1px solid var(--line); display:flex; gap:10px; align-items:center;
+  }
+  .tlm-item .val{color:var(--signal);}
+
+  section{padding:90px 0; position:relative; border-bottom:1px solid var(--line);}
+  .sec-head{display:flex; align-items:baseline; gap:16px; margin-bottom:48px;}
+  .sec-num{font-family:'IBM Plex Mono'; font-size:13px; color:var(--signal-dim);}
+  .sec-head h2{font-size:clamp(26px,3.4vw,34px);}
+
+  .about-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:56px; align-items:start;}
+  @media(max-width:760px){.about-grid{grid-template-columns:1fr;}}
+  .about-grid p{color:var(--muted); font-size:15.5px; margin-bottom:18px; max-width:480px;}
+  .about-grid p b{color:var(--text); font-weight:500;}
+  .stat-panel{background:var(--panel); border:1px solid var(--line); padding:28px;}
+  .stat-row{display:flex; justify-content:space-between; padding:14px 0; border-bottom:1px solid var(--line); font-family:'IBM Plex Mono'; font-size:13px;}
+  .stat-row:last-child{border-bottom:none;}
+  .stat-row .num{color:var(--signal); font-size:18px;}
+  .stat-row .label{color:var(--muted-2); max-width:220px; text-align:right;}
+
+  .timeline{position:relative; padding-left:32px;}
+  .timeline::before{content:''; position:absolute; left:4px; top:8px; bottom:8px; width:1px; background:var(--line);}
+  .t-item{position:relative; padding-bottom:44px;}
+  .t-item:last-child{padding-bottom:0;}
+  .t-item::before{
+    content:''; position:absolute; left:-32px; top:6px; width:9px; height:9px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--signal);
+  }
+  .t-date{font-family:'IBM Plex Mono'; font-size:12px; color:var(--signal); margin-bottom:6px;}
+  .t-item h3{font-size:19px; margin-bottom:4px;}
+  .t-item .org{color:var(--muted-2); font-size:13.5px; margin-bottom:10px; font-family:'IBM Plex Mono';}
+  .t-item p{color:var(--muted); font-size:14.5px; max-width:600px;}
+
+  .proj-grid{display:grid; grid-template-columns:1fr 1fr; gap:24px;}
+  @media(max-width:760px){.proj-grid{grid-template-columns:1fr;}}
+  .proj-card{
+    background:var(--panel); border:1px solid var(--line); padding:30px; position:relative; transition:.25s;
+  }
+  .proj-card:hover{border-color:var(--signal-dim); transform:translateY(-2px);}
+  .proj-tag{font-family:'IBM Plex Mono'; font-size:11px; color:var(--amber); letter-spacing:.08em; text-transform:uppercase; margin-bottom:14px; display:block;}
+  .proj-card h3{font-size:20px; margin-bottom:12px;}
+  .proj-card p{color:var(--muted); font-size:14.5px; margin-bottom:12px;}
+  .proj-card ul{color:var(--muted); font-size:14px; margin:0 0 16px 18px; padding:0;}
+  .proj-card ul li{margin-bottom:6px;}
+  .proj-metrics{display:flex; gap:18px; flex-wrap:wrap; border-top:1px solid var(--line); padding-top:16px;}
+  .proj-metrics div{font-family:'IBM Plex Mono'; font-size:12px;}
+  .proj-metrics div b{display:block; color:var(--signal); font-size:17px;}
+  .proj-metrics div span{color:var(--muted-2);}
+  .proj-stack{margin-top:14px; font-family:'IBM Plex Mono'; font-size:11.5px; color:var(--muted-2);}
+
+  .skill-block{margin-bottom:30px;}
+  .skill-block h4{font-family:'IBM Plex Mono'; font-size:12px; color:var(--muted-2); text-transform:uppercase; letter-spacing:.08em; margin-bottom:14px;}
+  .chip-row{display:flex; flex-wrap:wrap; gap:9px;}
+  .chip{
+    font-family:'IBM Plex Mono'; font-size:12.5px; padding:7px 13px; border:1px solid var(--line); color:var(--text);
+    background:var(--panel); transition:.2s;
+  }
+  .chip:hover{border-color:var(--signal); color:var(--signal);}
+
+  .contact{text-align:left;}
+  .contact h2{font-size:clamp(30px,4.4vw,46px); max-width:680px; margin-bottom:24px;}
+  .contact-grid{display:flex; gap:48px; flex-wrap:wrap; margin-top:46px;}
+  .contact-grid div{font-family:'IBM Plex Mono'; font-size:13px;}
+  .contact-grid div .label{color:var(--muted-2); display:block; margin-bottom:6px; font-size:11px; text-transform:uppercase; letter-spacing:.08em;}
+  .contact-grid div .val{color:var(--signal); font-size:16px;}
+
+  footer{padding:32px 0; text-align:center; font-family:'IBM Plex Mono'; font-size:11.5px; color:var(--muted-2);}
+
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<nav>
+  <div class="wrap">
+    <div class="nav-id"><span class="dot"></span> STEPANOVA.A / STATUS: ACTIVE — OPEN TO WORK</div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#path">Path</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Stack</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Software Engineer · Industrial Automation × Computer Vision</div>
+    <h1>Anna Stepanova. I build systems<br>that <span class="accent">100+ facilities</span> rely on, and that don't fail.</h1>
+    <p class="lede">Eight years at the intersection of industrial automation and AI engineering: from SCADA
+    dispatch systems for 100+ gas facilities in Yakutia to computer vision research in Seoul. Now looking for
+    a team in Korea building industrial software, IoT/telemetry platforms, or applied AI products, where I
+    can bring both hands-on OT/IT integration experience and an AI research background.</p>
+
+    <div class="hero-meta">
+      <div><b>Seoul, South Korea</b>Location</div>
+      <div><b>8+ years</b>Industry & R&D experience</div>
+      <div><b>RU — Native · EN — Business · KR — TOPIK 6</b>Languages</div>
+    </div>
+
+    <div class="cta-row">
+      <a class="btn primary" href="#contact">Get in touch →</a>
+      <a class="btn" href="#projects">View projects</a>
+    </div>
+  </div>
+
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">01 / Overview</span><h2>About me</h2></div>
+    <div class="about-grid">
+      <div class="reveal">
+        <p>I work at the intersection of two worlds. The first: <b>heavy industrial automation</b> — SCADA,
+        OPC UA, PLC programming, and real-time telemetry for facilities where a mistake means an accident
+        at a gas station in −60°C weather. The second: <b>AI and computer vision</b> — a graduate degree in
+        Korea, where I worked on photorealistic scene reconstruction combining CNNs and transformers.</p>
+        <p>I'm drawn to problems that require the engineering discipline of industrial systems combined with
+        the flexibility and pace of modern AI development — whether that's DX products, MES/ERP integration,
+        or applied computer vision.</p>
+        <p>I'm currently open to new opportunities in Korea and remote — especially with teams building
+        industrial software, IoT/telemetry, or AI tools for manufacturing.</p>
+      </div>
+      <div class="stat-panel reveal">
+        <div class="stat-row"><span class="num">54%</span><span class="label">fewer emergency incidents across facilities</span></div>
+        <div class="stat-row"><span class="num">90%</span><span class="label">faster incident response time</span></div>
+        <div class="stat-row"><span class="num">280+</span><span class="label">real-time signals per station</span></div>
+        <div class="stat-row"><span class="num">100+</span><span class="label">gas distribution facilities under management</span></div>
+        <div class="stat-row"><span class="num">+44%</span><span class="label">FID improvement in CV research model</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="path">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">02 / Route</span><h2>Education & experience</h2></div>
+    <div class="timeline">
+
+      <div class="t-item reveal">
+        <div class="t-date">2014 — Moscow</div>
+        <h3>B.S. Automation & Control Systems</h3>
+        <div class="org">Gubkin Russian State University of Oil and Gas · Ministry of Education Scholarship</div>
+        <p>Full tuition and stipend for academic achievement. GPA 4.67/5.00.</p>
+      </div>
+
+      <div class="t-item reveal">
+        <div class="t-date">2016 — Moscow</div>
+        <h3>M.S. Automation & Control Systems</h3>
+        <div class="org">Gubkin Russian State University of Oil and Gas · Graduated with honors (Red Diploma)</div>
+        <p>GPA 4.85/5.00. Foundation for an engineering approach to industrial control systems.</p>
+      </div>
+
+      <div class="t-item reveal">
+        <div class="t-date">2016 — 2022 · Yakutsk, Russia</div>
+        <h3>Automation & Control Systems Engineer</h3>
+        <div class="org">Sakhatransneftegaz JSC · Dispatch Automation Systems Development Group</div>
+        <p>5 years 10 months. Full-cycle development of automation systems for 100+ gas distribution
+        facilities: design, PLC programming, installation, commissioning, and on-site testing in extreme-climate
+        conditions.</p>
+      </div>
+
+      <div class="t-item reveal">
+        <div class="t-date">2022 — 2024 · Seoul, South Korea</div>
+        <h3>M.S. Computer Science — Computer Vision & Deep Learning</h3>
+        <div class="org">Kookmin University · Global Korea Scholarship (fully funded)</div>
+        <p>GPA 4.32/4.50. Research on photorealistic scene reconstruction combining CNNs and transformers
+        through a bi-directional feature fusion module.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">03 / Projects</span><h2>Work & research</h2></div>
+    <div class="proj-grid">
+
+      <div class="proj-card reveal">
+        <span class="proj-tag">PLC Programming & Control Systems</span>
+        <h3>Industrial automation for 100+ gas facilities</h3>
+        <p>Designed and programmed controller-based automation systems from scratch for 100+ gas
+        technical facilities — gas distribution stations, radio relay stations, block valve stations —
+        across the extreme-cold Yakutia region, covering installation, commissioning, and on-site testing.</p>
+        <ul>
+          <li>Built PLC logic from the ground up on Siemens TIA Portal, LOGO, and SAIA PG5 controllers</li>
+          <li>Led on-site installation, commissioning, and technical support across all stations</li>
+          <li>Implemented real-time alarm notifications to improve operator safety and reliability</li>
+        </ul>
+        <div class="proj-metrics">
+          <div><b>54%</b><span>fewer incidents</span></div>
+          <div><b>90%</b><span>faster response</span></div>
+        </div>
+        <div class="proj-stack">Stack: TIA Portal · LOGO · SAIA PG5</div>
+      </div>
+
+      <div class="proj-card reveal">
+        <span class="proj-tag">SCADA & Remote Data Acquisition</span>
+        <h3>Primary & backup SCADA across a 4,935 km network</h3>
+        <p>Developed primary (WinCC OA) and backup (Visi+ / SAIA) SCADA systems for 100+ gas supply
+        facilities, with data delivered over a mixed radio-relay, GPRS, and M2M infrastructure spanning
+        4,935 km.</p>
+        <ul>
+          <li>Collected and processed 280+ analog/digital signals per station via OPC servers — temperature,
+          pressure, gas concentration, flow rate</li>
+          <li>Built real-time HMI visualization plus a 1-year parameter archive and event log in PostgreSQL</li>
+          <li>Automated alarm triggers with instant SMS notifications to on-call operators</li>
+        </ul>
+        <div class="proj-metrics">
+          <div><b>280+</b><span>signals per station</span></div>
+          <div><b>4,935 km</b><span>distributed network</span></div>
+        </div>
+        <div class="proj-stack">Stack: WinCC OA · OPC UA · PostgreSQL · GPRS/M2M</div>
+      </div>
+
+      <div class="proj-card reveal">
+        <span class="proj-tag">Mobile Application & Data Integration</span>
+        <h3>Real-time remote monitoring app (iOS & Android)</h3>
+        <p>Built and optimized a real-time monitoring mobile app giving field engineers, department heads,
+        and team leads 24/7 remote visibility into every station's key parameters, with data pulled live
+        from the backend via API.</p>
+        <ul>
+          <li>Surfaced live station parameters and instant emergency alerts to mobile</li>
+          <li>Used across all engineering and management levels for round-the-clock monitoring</li>
+        </ul>
+        <div class="proj-metrics">
+          <div><b>24/7</b><span>remote access</span></div>
+          <div><b>100+</b><span>stations monitored</span></div>
+        </div>
+        <div class="proj-stack">Stack: iOS · Android · REST API</div>
+      </div>
+
+      <div class="proj-card reveal">
+        <span class="proj-tag">Computer Vision · Research</span>
+        <h3>Photorealistic scene reconstruction</h3>
+        <p>Graduate research at Kookmin University: an architecture combining CNNs and transformers through
+        a bi-directional feature fusion module for image synthesis and scene reconstruction.</p>
+        <ul>
+          <li>Benchmarked on RealEstate10K and aerial imagery datasets</li>
+        </ul>
+        <div class="proj-metrics">
+          <div><b>+15%</b><span>PSNR, RealEstate10K</span></div>
+          <div><b>+25%</b><span>PSNR, aerial imagery</span></div>
+          <div><b>+44%</b><span>FID improvement</span></div>
+        </div>
+        <div class="proj-stack">Stack: PyTorch · CNN · Vision Transformers</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">04 / Stack</span><h2>Tools & technologies</h2></div>
+
+    <div class="skill-block reveal">
+      <h4>Backend & Data</h4>
+      <div class="chip-row">
+        <span class="chip">Python</span><span class="chip">PostgreSQL</span><span class="chip">SQL optimization</span><span class="chip">Telemetry pipelines</span>
+      </div>
+    </div>
+
+    <div class="skill-block reveal">
+      <h4>OT / Industrial Middleware</h4>
+      <div class="chip-row">
+        <span class="chip">SCADA (WinCC OA)</span><span class="chip">OPC UA</span><span class="chip">Siemens TIA Portal</span><span class="chip">PLC: LOGO, Saia Visi+/PG5</span><span class="chip">C (embedded PLC)</span>
+      </div>
+    </div>
+
+    <div class="skill-block reveal">
+      <h4>AI / Computer Vision</h4>
+      <div class="chip-row">
+        <span class="chip">PyTorch</span><span class="chip">CNN</span><span class="chip">Vision Transformers</span><span class="chip">Image synthesis</span><span class="chip">Deep Learning</span>
+      </div>
+    </div>
+
+    <div class="skill-block reveal">
+      <h4>Mobile & Tools</h4>
+      <div class="chip-row">
+        <span class="chip">iOS / Android dashboards</span><span class="chip">Git</span><span class="chip">Automated testing</span><span class="chip">MS Office</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="border-bottom:none;">
+  <div class="wrap contact">
+    <div class="sec-head reveal"><span class="sec-num">05 / Contact</span><h2>Let's talk about how I can help your team</h2></div>
+    <p class="reveal" style="color:var(--muted); max-width:560px; font-size:15.5px;">
+      Open to roles at the intersection of industrial software, IoT telemetry, and AI/computer vision —
+      in Korea or remote. Happy to jump on a call or answer questions by email.
+    </p>
+    <div class="contact-grid reveal">
+      <div><span class="label">Email</span><span class="val">milostep@naver.com</span></div>
+      <div><span class="label">Phone</span><span class="val">010-2251-8828</span></div>
+      <div><span class="label">Location</span><span class="val">Seoul, South Korea</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>STEPANOVA.A — SOFTWARE ENGINEER, INDUSTRIAL AUTOMATION × AI · SEOUL, KR</footer>
+
+<script>
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target);} });
+  }, {threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+
+</body>
+</html>
